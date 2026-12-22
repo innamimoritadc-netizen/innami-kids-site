@@ -208,7 +208,10 @@ table.hours td.x{color:#9aa8ab}
   body{font-size:17px}
   .head-in{flex-wrap:wrap;gap:8px}
   .head-cta .btn{display:none}
-  .head-cta{margin-left:auto}
+  .brand{order:1}
+  .head-cta{order:2;margin-left:auto}
+  .menu{order:3}
+  .gnav{order:4}
   .menu{display:block;background:none;border:1px solid var(--line);border-radius:8px;padding:6px 12px;font:inherit;font-size:14px;color:var(--ink)}
   .gnav{display:none;width:100%;margin:0;flex-direction:column;gap:0}
   .gnav a{padding:10px 0;border-bottom:1px solid var(--line)}
