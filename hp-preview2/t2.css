@@ -1,8 +1,8 @@
 /* 案2改：参考サイト（西宮北口ライフ歯科・あかま歯科）の雰囲気に寄せた上書き */
 :root{
-  --ink:#4a3f3a; --muted:#7a6d66; --paper:#fffaf5; --cream:#fdf3ea; --line:#eadfd5;
-  --salmon:#e39b86; --sage:#a9c9bf; --line-green:#5bc35e; --slate:#93a5cf; --yellow:#f6e65a; --leaf:#8cc78f;
-  --teal:#7aa79b; --teal-dark:#5f8a7f; --mist:#f6efe8; --gold:#e39b86;
+  --ink:#3d4a57; --muted:#6b7a88; --paper:#ffffff; --cream:#f4f8fc; --line:#dbe6ef;
+  --salmon:#5b9bc8; --sage:#9cc7e6; --line-green:#5bc35e; --slate:#3f7aa6; --yellow:#f6e65a; --leaf:#8cc78f;
+  --teal:#5b9bc8; --teal-dark:#3f7aa6; --mist:#eef5fb; --gold:#5b9bc8;
 }
 body{background:var(--paper);color:var(--ink);letter-spacing:.05em;line-height:2}
 h1,h2,h3{font-weight:400;letter-spacing:.12em;color:var(--ink)}
@@ -12,7 +12,7 @@ h2{font-size:clamp(22px,2.6vw,28px)}
 section+section{border-top:0}
 
 /* header */
-.head{background:rgba(255,250,245,.96);border-bottom:1px solid var(--line)}
+.head{background:rgba(255,255,255,.96);border-bottom:1px solid var(--line)}
 .brand small{letter-spacing:.12em;font-size:10px;color:var(--muted);white-space:nowrap}
 .gnav a{letter-spacing:.1em;color:var(--ink)}
 .gnav a[aria-current=page]{border-bottom-color:var(--salmon)}
@@ -57,7 +57,7 @@ section+section{border-top:0}
 .live-box h2{font-size:22px}
 table.slots{border-collapse:separate;border-spacing:6px}
 table.slots th,table.slots td{border:0}
-table.slots td{background:#e7e4e2;border-radius:12px;padding:10px 8px;font-size:17px}
+table.slots td{background:#eef2f6;border-radius:12px;padding:10px 8px;font-size:17px}
 table.slots tbody th{background:none}
 .v-ok{background:#fff!important;box-shadow:inset 0 0 0 2px var(--leaf)}
 
@@ -87,18 +87,18 @@ table.slots tbody th{background:none}
 .ptitle h1 .en{font-size:13px}
 .svc h2{border-left:0;padding-left:0;font-weight:700;letter-spacing:.08em}
 .svc h2::before{content:"";display:block;width:36px;height:2px;background:var(--salmon);margin-bottom:10px}
-.toc a{background:#f8f1f3;border:0}
+.toc a{background:#eef5fb;border:0}
 
 /* こども矯正バナー */
 .kids-in{border:0;background:var(--yellow)}
 .kids-go{background:var(--leaf)}
 
 /* 地図・フッター */
-.foot{background:#6f625b;color:#f7efe8}
+.foot{background:#4a6378;color:#eef4f9}
 .foot-name{font-weight:400;letter-spacing:.2em}
 .insta-in{background:#fff;color:var(--ink);border:1px solid var(--line)}
 .insta-ic{color:#c13584}
-.insta-id{background:#f8f1f3;color:var(--ink)}
+.insta-id{background:#eef5fb;color:var(--ink)}
 
 /* 画面下の4色バー（スマホ） */
 .bbar{display:none}
@@ -175,3 +175,17 @@ table.slots tbody th{background:none}
 .hd .btn,.hd a.line{white-space:nowrap}
 .badge .bx{align-items:flex-start;text-align:left}
 .badge small{margin:0}
+
+/* ===== 配色：淡いブルー＋白 ===== */
+:root{--accent:#5b9bc8;--accent-dark:#3f7aa6;--tint:#eef5fb;--honey:#9cc7e6;--paper:#ffffff;--cream:#f4f8fc;--ink:#3d4a57;--line:#dbe6ef}
+body{background:#fff;color:var(--ink)}
+.today,.hd{background:#fff}
+.band,.sec-alt,.news-wrap{background:var(--cream)}
+.b-yellow{background:var(--accent);color:#fff}
+.b-green{background:#fff;color:var(--ink)}
+.ft,footer{background:#4a6378}
+.dash h2{color:var(--accent-dark)}
+.slots .v-ok{box-shadow:inset 0 0 0 2px var(--accent)}
+@media (max-width:760px){
+  .b-tel,.b-kids,.b-menu{background:var(--accent-dark)}
+}
