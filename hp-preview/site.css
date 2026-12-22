@@ -122,7 +122,7 @@ table.slots tbody th{background:var(--mist);font-weight:400}
 /* staff */
 .doc{display:grid;grid-template-columns:300px 1fr;gap:36px;padding:20px 0 44px}
 .doc+.doc{border-top:1px solid var(--line);padding-top:44px}
-.doc img{border-radius:18px;width:100%;aspect-ratio:4/5;object-fit:cover}
+.doc img{border-radius:18px;width:100%;height:auto}
 .role{color:var(--teal-dark);font-weight:700;margin:0}
 .doc h2{font-size:30px}
 dl.cv{display:grid;grid-template-columns:8em 1fr;gap:4px 12px;margin:0;font-size:16px}
