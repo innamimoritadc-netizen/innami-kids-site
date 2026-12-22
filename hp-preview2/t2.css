@@ -7,7 +7,7 @@
 body{background:var(--paper);color:var(--ink);letter-spacing:.05em;line-height:2}
 h1,h2,h3{font-weight:400;letter-spacing:.12em;color:var(--ink)}
 h2{font-size:clamp(22px,2.6vw,28px)}
-.en{display:block;font-family:"Great Vibes",cursive;font-weight:400;font-size:1.9em;letter-spacing:0;line-height:1.1;color:var(--ink);margin-bottom:6px;text-transform:none}
+.en{display:block;font-family:inherit;font-weight:400;font-size:13px;letter-spacing:.35em;line-height:1.4;color:var(--salmon);margin-bottom:8px;text-transform:uppercase}
 .note{color:var(--muted)}
 section+section{border-top:0}
 
@@ -28,7 +28,7 @@ section+section{border-top:0}
 .collage .c4{grid-column:2}
 .hero2-txt{position:relative;margin-top:-90px;background:linear-gradient(180deg,rgba(255,250,245,0) 0,var(--paper) 90px);padding-top:70px}
 .since{margin:0 0 6px;color:var(--muted);font-size:15px;letter-spacing:.2em}
-.since .en{font-size:34px;margin:0}
+.since .en{font-size:13px;margin:0 0 2px}
 .hero2 h1{font-size:clamp(26px,3.4vw,40px);line-height:1.7;letter-spacing:.16em}
 .hero2 h1 span{display:inline-block}
 .hero2 .lead{max-width:36em;margin-top:14px}
@@ -45,7 +45,7 @@ section+section{border-top:0}
 .first{padding:30px 0 50px}
 .dash{border:2px dashed #b9aaa0;padding:34px 34px 26px;background:#fff}
 .dash h2{color:var(--salmon);font-weight:700;letter-spacing:.08em}
-.dash h2 .en{color:var(--ink);font-weight:400}
+.dash h2 .en{font-weight:400}
 .nums{list-style:none;counter-reset:n;padding:0;margin:0 0 16px}
 .nums li{counter-increment:n;position:relative;padding-left:44px;margin:10px 0;font-weight:700}
 .nums li::before{content:counter(n);position:absolute;left:0;top:2px;width:30px;height:30px;border-radius:50%;background:#7d736d;color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px}
@@ -84,7 +84,7 @@ table.slots tbody th{background:none}
 /* ページ見出し帯 */
 .ptitle{background:var(--cream);text-align:center;padding:50px 0 40px}
 .ptitle h1{font-size:clamp(24px,3vw,32px)}
-.ptitle h1 .en{font-size:1.9em}
+.ptitle h1 .en{font-size:13px}
 .svc h2{border-left:0;padding-left:0;font-weight:700;letter-spacing:.08em}
 .svc h2::before{content:"";display:block;width:36px;height:2px;background:var(--salmon);margin-bottom:10px}
 .toc a{background:#f8f1f3;border:0}
