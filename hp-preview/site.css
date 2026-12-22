@@ -153,6 +153,17 @@ table.hours th,table.hours td{border:1px solid var(--line);padding:6px 4px}
 table.hours thead th{background:var(--mist);font-weight:400}
 table.hours td.x{color:#9aa8ab}
 
+/* instagram banner */
+.insta{padding:36px 0;border-top:1px solid var(--line)}
+.insta-in{display:flex;align-items:center;gap:20px;padding:22px 28px;border-radius:20px;text-decoration:none;color:#fff;background:linear-gradient(110deg,#7b3fb8 0%,#c13584 45%,#e1306c 65%,#f77737 100%)}
+.insta-in:hover{filter:brightness(1.05)}
+.insta-ic{width:52px;height:52px;flex:none}
+.insta-txt{flex:1}
+.insta-txt b{display:block;font-size:22px;font-family:"Shippori Mincho B1",serif}
+.insta-txt span{font-size:15px}
+.insta-id{flex:none;background:#fff;color:#c13584;font-weight:700;border-radius:999px;padding:10px 20px;font-size:15px}
+@media (max-width:760px){.insta-in{flex-wrap:wrap;padding:20px}.insta-id{width:100%;text-align:center}}
+
 /* footer */
 .foot{background:var(--teal-dark);color:#eef5f4;padding:44px 0 90px;font-size:15px}
 .foot a{color:#fff}
