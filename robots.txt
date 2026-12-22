@@ -4,4 +4,3 @@ Sitemap: https://niihama-kodomo-haisha.com/sitemap.xml
 
 User-agent: *
 Disallow: /hp-preview/
-Disallow: /hp-preview-roof/
