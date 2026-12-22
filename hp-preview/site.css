@@ -216,7 +216,11 @@ table.hours td.x{color:#9aa8ab}
   .gnav{display:none;width:100%;margin:0;flex-direction:column;gap:0}
   .gnav a{padding:10px 0;border-bottom:1px solid var(--line)}
   .nav-open .gnav{display:flex}
-  .head-cta .tel{display:inline-block;font-size:14px;border:1px solid var(--teal);border-radius:8px;padding:5px 10px}
+  .head-cta .tel{display:inline-block;font-size:14px;border:1px solid var(--teal);border-radius:8px;padding:6px 12px}
+  .tel-num{display:none}
+  .head-cta .tel::before{content:"電話"}
+  .head-in{flex-wrap:wrap;column-gap:8px}
+  .brand img{height:32px}
   .hero h1{font-size:24px}
   .nw{display:inline}
   .hero{padding:28px 0 32px}
