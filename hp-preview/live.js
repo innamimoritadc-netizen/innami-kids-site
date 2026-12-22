@@ -86,7 +86,7 @@
     var now=new Date(),y=now.getFullYear(),m=now.getMonth(),n=new Date(y,m+1,1);
     box.innerHTML='<div class="imc-wrap">'+month(y,m,hol,ex)+month(n.getFullYear(),n.getMonth(),hol,ex)+'</div>';
   }
-  function news(rows,data){
+  function news(rows,data,hol){hol=hol||{};
     var box=document.querySelector('[data-news]');if(!box)return;
     var now=new Date(),t0=ymd(now),items=[];
     if(data&&data.items)data.items.forEach(function(x){if(!x.until||x.until>=t0)items.push({d:x.date||'',title:x.title||'',body:x.body||''});});
@@ -95,6 +95,7 @@
     rows.forEach(function(r){
       if(/副院長/.test(r.k)||(r.src==='sub'&&!r.memo&&!/休|午前|午後|まで/.test(r.k)))return;
       var t=new Date(r.d+'T00:00:00');if(t<new Date(now.getFullYear(),now.getMonth(),now.getDate())||t>lim)return;
+      if(/休/.test(r.k)&&!r.memo&&(hol[r.d]||t.getDay()===0))return; // もともと休みの祝日・日曜はお知らせにしない
       var what=/休/.test(r.k)?'休診です':/午前/.test(r.k)?'午前のみ診療します':/午後/.test(r.k)?'午後のみ診療します':/まで/.test(r.k)?r.k.replace(/^.*?(\d{1,2}時(?:\d{1,2}分)?まで).*$/,'$1の診療です'):/診療/.test(r.k)?'診療します':r.k;
       items.push({d:r.d,title:(t.getMonth()+1)+'月'+t.getDate()+'日（'+WD[t.getDay()]+'）は'+what,body:r.memo||''});
     });
@@ -105,7 +106,7 @@
     var merged=[];
     auto.forEach(function(x){
       var what=x.title.replace(/^.*?）は/,''),p=merged[merged.length-1];
-      if(p&&p.what===what&&p.body===x.body&&p.end){var e=new Date(p.end+'T00:00:00');e.setDate(e.getDate()+1);if(ymd(e)===x.d){p.end=x.d;return;}}
+      if(p&&p.what===what&&(p.body===x.body||!x.body||!p.body)&&p.end){var e=new Date(p.end+'T00:00:00');e.setDate(e.getDate()+1);if(ymd(e)===x.d){p.end=x.d;p.body=p.body||x.body;return;}}
       merged.push({d:x.d,end:x.title.indexOf('）は')>0?x.d:'',what:what,title:x.title,body:x.body});
     });
     items=merged.map(function(m){
@@ -140,7 +141,7 @@
     ]).then(function(a){
       var hol=a[0],sub=(a[2]&&a[2].items||[]).map(function(x){return {d:x.d,k:x.k,memo:x.memo||'',src:'sub'};});
       var rows=a[1].concat(sub),ex={};rows.forEach(function(r){(ex[r.d]=ex[r.d]||[]).push(r);});
-      today(hol,ex);calendar(hol,ex);news(rows,a[3]);slots(a[4],hol,ex);
+      today(hol,ex);calendar(hol,ex);news(rows,a[3],hol);slots(a[4],hol,ex);
     });
   }
   var btn=document.querySelector('.menu');
