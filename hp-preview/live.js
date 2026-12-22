@@ -98,7 +98,21 @@
       var what=/休/.test(r.k)?'休診です':/午前/.test(r.k)?'午前のみ診療します':/午後/.test(r.k)?'午後のみ診療します':/まで/.test(r.k)?r.k.replace(/^.*?(\d{1,2}時(?:\d{1,2}分)?まで).*$/,'$1の診療です'):/診療/.test(r.k)?'診療します':r.k;
       items.push({d:r.d,title:(t.getMonth()+1)+'月'+t.getDate()+'日（'+WD[t.getDay()]+'）は'+what,body:r.memo||''});
     });
-    items.sort(function(a,b){return a.d<b.d?-1:1;});
+    // 同じ日・同じ内容の重複をまとめ、連続する同じ内容は期間にまとめる
+    var seen={},auto=[];
+    items.forEach(function(x){var k=x.d+'|'+x.title.replace(/^.*?は/,'')+'|'+x.body;if(!seen[k]){seen[k]=1;auto.push(x);}});
+    auto.sort(function(a,b){return a.d<b.d?-1:1;});
+    var merged=[];
+    auto.forEach(function(x){
+      var what=x.title.replace(/^.*?）は/,''),p=merged[merged.length-1];
+      if(p&&p.what===what&&p.body===x.body&&p.end){var e=new Date(p.end+'T00:00:00');e.setDate(e.getDate()+1);if(ymd(e)===x.d){p.end=x.d;return;}}
+      merged.push({d:x.d,end:x.title.indexOf('）は')>0?x.d:'',what:what,title:x.title,body:x.body});
+    });
+    items=merged.map(function(m){
+      if(!m.end||m.end===m.d)return m;
+      var a=new Date(m.d+'T00:00:00'),b=new Date(m.end+'T00:00:00');
+      return {d:m.d,title:(a.getMonth()+1)+'月'+a.getDate()+'日（'+WD[a.getDay()]+'）〜'+(b.getMonth()+1)+'月'+b.getDate()+'日（'+WD[b.getDay()]+'）は'+m.what,body:m.body};
+    });
     if(!items.length){box.innerHTML='<p>現在、臨時の休診などのお知らせはありません。診療日はカレンダーでご確認ください。</p>';return;}
     box.innerHTML='<ul class="news">'+items.slice(0,6).map(function(x){return '<li><b>'+esc(x.title)+'</b>'+(x.body?'<span>'+esc(x.body)+'</span>':'')+'</li>';}).join('')+'</ul>';
   }
