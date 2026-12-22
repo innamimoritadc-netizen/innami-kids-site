@@ -166,7 +166,7 @@ table.hours td.x{color:#9aa8ab}
 .btn.kids{background:#4f9597;margin-top:10px}
 .btn.kids:hover{background:#3a7678}
 .gnav a.nav-kids{background:#f5f0d6;border:2px solid #4f9597;border-radius:999px;padding:2px 12px;color:#3a7678;font-weight:700}
-@media (max-width:760px){.kids-in{flex-wrap:wrap;padding:20px;gap:12px}.kids-in img{width:110px}.kids-txt b{font-size:20px}.kids-go{width:100%;text-align:center}.gnav a.nav-kids{border-radius:8px;margin-top:6px;text-align:center}.map-band iframe{height:300px}}
+@media (max-width:760px){.kids-in{flex-wrap:wrap;padding:20px;gap:12px}.kids-in img{width:96px}.kids-txt{flex-basis:100%}.kids-txt b{font-size:20px}.kids-go{width:100%;text-align:center}.gnav a.nav-kids{border-radius:8px;margin-top:6px;text-align:center}.map-band iframe{height:300px}}
 
 /* instagram banner */
 .insta{padding:36px 0;border-top:1px solid var(--line)}
