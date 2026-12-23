@@ -110,7 +110,7 @@ table.slots tbody th{background:none}
   .collage .c1{grid-column:span 2;grid-row:auto}
   .collage .c4,.collage .c5{display:none}
   .hero2-txt{margin-top:-60px;padding-top:50px}
-  .hero2 h1{font-size:23px;letter-spacing:.1em}
+  .hero2 h1{font-size:min(23px,5.4vw);letter-spacing:.06em}
   .badges{gap:12px;justify-content:center}
   .badge{width:41vw;height:41vw;max-width:180px;max-height:180px}
   .badge b{font-size:18px}
