@@ -113,7 +113,9 @@ table.slots tbody th{background:none}
   .hero2 h1{font-size:min(23px,5.4vw);letter-spacing:.06em}
   .badges{gap:12px;justify-content:center}
   .badge{width:41vw;height:41vw;max-width:180px;max-height:180px}
-  .badge b{font-size:18px}
+  .badge small{font-size:10px;letter-spacing:.1em}
+  .badge{box-sizing:border-box;padding-bottom:22px}
+  .badge b{font-size:18px;line-height:1.35;margin:3px 0 10px}
   .badge span{height:44px;font-size:12px}
   .dash{padding:24px 20px 20px}
   .menu-grid{grid-template-columns:1fr 1fr}
