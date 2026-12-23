@@ -52,7 +52,7 @@ section+section{border-top:0}
 .mark{background:linear-gradient(transparent 55%,#fbe7a7 55%);display:inline;font-weight:700}
 
 /* 当院の思い */
-.omoi{padding:10px 0 56px;scroll-margin-top:50px}
+.omoi{padding:10px 0 56px}
 .ptitle+.omoi{padding-top:50px}
 .omoi h2{text-align:center}
 .omoi-catch{text-align:center;font-size:clamp(20px,2.6vw,28px);line-height:1.7;letter-spacing:.1em;margin:0 0 20px}
