@@ -109,9 +109,9 @@
       var what=/休/.test(r.k)?'休診です':/午前/.test(r.k)?'午前のみ診療します':/午後/.test(r.k)?'午後のみ診療します':/まで/.test(r.k)?r.k.replace(/^.*?(\d{1,2}時(?:\d{1,2}分)?まで).*$/,'$1の診療です'):/診療/.test(r.k)?'診療します':r.k;
       items.push({d:r.d,title:(t.getMonth()+1)+'月'+t.getDate()+'日（'+WD[t.getDay()]+'）は'+what,body:r.memo||''});
     });
-    // 同じ日・同じ内容の重複をまとめ、連続する同じ内容は期間にまとめる
-    var seen={},auto=[];
-    items.forEach(function(x){var k=x.d+'|'+x.title.replace(/^.*?は/,'')+'|'+x.body;if(!seen[k]){seen[k]=1;auto.push(x);}});
+    // 同じ日・同じ内容の重複をまとめ（片方のメモが空なら、メモのある方を残す）、連続する同じ内容は期間にまとめる
+    var auto=[];
+    items.forEach(function(x){var same=auto.filter(function(y){return y.d===x.d&&y.title===x.title&&(y.body===x.body||!y.body||!x.body);})[0];if(same)same.body=same.body||x.body;else auto.push(x);});
     auto.sort(function(a,b){return a.d<b.d?-1:1;});
     var merged=[];
     auto.forEach(function(x){
