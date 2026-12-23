@@ -3,10 +3,11 @@
    - 1枚目のシート：臨時の予定（日付, 内容, メモ）…手入力用（従来どおり）
    - シート「サブカルテ」：A1に {"items":[{"d":"2026-12-28","k":"休診","memo":""}]}
    - シート「お知らせ」：A1に {"items":[{"date":"2026-12-22","title":"年末年始の休診","body":"…","until":"2027-01-05"}]}
-   - シート「空き状況」：A1に {"updated":"2026-12-22T08:00","days":[{"d":"2026-12-23","am":"○","pm":"△"}]}
+   - 空き状況：シートではなく aki.json（サブカルテが毎日7:30と21:30に送る。初診フォームと共用）の days[].am / pm を読む
    患者名など個人情報はシートに書かない。 */
 (function () {
   var SHEET = window.SHEET;
+  var AKI = 'https://innamimoritadc-netizen.github.io/liff-patient-register/aki.json';
   var HOL = 'https://holidays-jp.github.io/api/v1/date.json';
   var VICE_DAYS = [4, 5, 6];
   var THEMES = [['#4a6a96','#b44b49','#c99f30'],['#a87258','#bb366b','#d8a76a'],['#d88ca2','#6c8558','#cf9042'],['#80a767','#507243','#dda553'],['#6d8cb3','#c35b65','#dda553'],['#9077ae','#5b4e7c','#d0a24f'],['#569dcb','#295979','#dba238'],['#d8994a','#437998','#c15660'],['#8083a7','#404367','#d68350'],['#bf7a52','#644d3f','#cea438'],['#7e885a','#564a3d','#d0a24f'],['#d3786c','#447861','#c7992c']];
@@ -19,6 +20,15 @@
     return fetch(SHEET+'&sheet='+encodeURIComponent(name)).then(function(r){return r.text();}).then(function(t){
       var m=t.match(/^"((?:[^"]|"")*)"/);if(!m)return null;
       try{return JSON.parse(m[1].replace(/""/g,'"'));}catch(e){return null;}
+    }).catch(function(){return null;});
+  }
+  // 空き状況。am・pm の印がまだ無いデータの時は null（「準備中」と出す）
+  function akiJSON(){
+    return fetch(AKI+'?t='+Date.now()).then(function(r){return r.json();}).then(function(a){
+      if(!a||!Array.isArray(a.days)||!a.days.some(function(x){return x.am||x.pm;}))return null;
+      var t=new Date(a.made_at);
+      return {updated:isNaN(t)?'':(t.getMonth()+1)+'月'+t.getDate()+'日 '+t.getHours()+':'+('0'+t.getMinutes()).slice(-2),
+        days:a.days.map(function(x){var c=x.status==='closed';return {d:x.date,am:c?'休':x.am||'',pm:c?'休':x.pm||''};})};
     }).catch(function(){return null;});
   }
   var tooth='<svg class="c-vice" viewBox="0 0 26 30" aria-label="副院長勤務日"><path d="M5 3c3-2 5 0 8 0s5-2 8 0c3 2 3 7 2 11-1 3-1 6-2 10-1 4-3 4-4 1l-2-6c-1-2-3-2-4 0l-2 6c-1 3-3 3-4-1-1-4-1-7-2-10C2 10 2 5 5 3z" fill="#fff" stroke="#333" stroke-width="1.2"/><text x="13" y="15" text-anchor="middle" font-size="10" font-weight="bold" fill="#333">副</text></svg>';
@@ -137,7 +147,7 @@
     Promise.all([
       fetch(HOL).then(function(r){return r.json();}).catch(function(){return {};}),
       fetch(SHEET).then(function(r){return r.text();}).then(parseCSV).catch(function(){return [];}),
-      sheetJSON('サブカルテ'),sheetJSON('お知らせ'),sheetJSON('空き状況')
+      sheetJSON('サブカルテ'),sheetJSON('お知らせ'),akiJSON()
     ]).then(function(a){
       var hol=a[0],sub=(a[2]&&a[2].items||[]).map(function(x){return {d:x.d,k:x.k,memo:x.memo||'',src:'sub'};});
       var rows=a[1].concat(sub),ex={};rows.forEach(function(r){(ex[r.d]=ex[r.d]||[]).push(r);});

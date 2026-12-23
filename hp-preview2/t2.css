@@ -55,6 +55,9 @@ section+section{border-top:0}
 .live{background:var(--cream)}
 .live-box{border:0;border-radius:22px;box-shadow:none}
 .live-box h2{font-size:22px}
+/* 空き状況の表は12日分で横に長いので、お知らせと縦に並べる（表に押されてお知らせが細く潰れるため） */
+.live-in{grid-template-columns:minmax(0,1fr)}
+.live-box{min-width:0}
 table.slots{border-collapse:separate;border-spacing:6px}
 table.slots th,table.slots td{border:0}
 table.slots td{background:#e7e4e2;border-radius:12px;padding:10px 8px;font-size:17px}
