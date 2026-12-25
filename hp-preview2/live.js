@@ -154,6 +154,12 @@
       today(hol,ex);calendar(hol,ex);news(rows,a[3],hol);slots(a[4],hol,ex);
     });
   }
+  // アクセス解析：予約・電話などのボタンが押された回数（本番用のHPだけ gtag がある）
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href]');if(!a||!window.gtag)return;
+    var h=a.href,n=/^tel:/.test(h)?'tel_click':/^https:\/\/liff\.line\.me\//.test(h)?'line_yoyaku_click':/niihama-kodomo-haisha\.com/.test(h)?'kids_site_click':/google\.com\/maps/.test(h)?'map_click':'';
+    if(n)window.gtag('event',n,{link_text:(a.textContent||'').trim().slice(0,40)});
+  });
   var btn=document.querySelector('.menu');
   if(btn)btn.addEventListener('click',function(){var o=btn.getAttribute('aria-expanded')==='true';btn.setAttribute('aria-expanded',String(!o));document.body.classList.toggle('nav-open',!o);});
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
